@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Journey — FitWithAbdullah</title>
+<meta name="description" content="Abdullah Sheikh's 2.5+ year fitness transformation journey — before, after, and everything in between.">
+
+<link rel="icon" type="image/png" href="images/logo-icon.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- jsPDF for diet/workout plan download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div style="text-align:center;">
+    <img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="loader-logo">
+    <div class="loader-mark">FIT<span>WITH</span>ABDULLAH</div>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo logo-icon-only"><img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="logo-mark-img"></a>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="my-journey.html" class="nav-link active">My Journey</a>
+      <a href="diet-planner.html" class="nav-link">Diet Planner</a>
+      <a href="workout-planner.html" class="nav-link">Workout Planner</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+      <a href="contact.html" class="nav-link">Talk With Me</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="diet-planner.html" class="btn btn-primary btn-sm" data-ripple>Start Your Journey</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="my-journey.html" class="mobile-link active">My Journey</a>
+  <a href="diet-planner.html" class="mobile-link">Diet Planner</a>
+  <a href="workout-planner.html" class="mobile-link">Workout Planner</a>
+  <a href="progress.html" class="mobile-link">Progress</a>
+  <a href="contact.html" class="mobile-link">Talk With Me</a>
+  <a href="faq.html" class="mobile-link">FAQ</a>
+  <a href="diet-planner.html" class="btn btn-primary" style="margin-top:10px;">Start Your Journey</a>
+</div>
+
+
+<!-- ============ ABOUT ME ============ -->
+<section id="journey" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="about-photo">
+          <img src="images/journey-main.jpg" alt="Abdullah Sheikh — Founder of FitWithAbdullah">
+        </div>
+        <div class="about-badge glass">
+          <div class="num">2.5+</div>
+          <div class="lbl">Years Training</div>
+        </div>
+      </div>
+
+      <div class="about-text reveal reveal-delay-1">
+        <div class="eyebrow">My Fitness Journey</div>
+        <h2 class="section-title" style="margin-bottom:26px;">From Beginner To <span>Guide</span></h2>
+
+        <p class="lead">My fitness journey began over 2.5 years ago with a simple goal: to become a healthier, stronger, and more confident version of myself.</p>
+
+        <p>Like many beginners, I started with very little knowledge about training, nutrition, and recovery. I made countless mistakes, followed confusing advice, and often questioned whether I was making any progress. Instead of giving up, I chose to stay consistent — spending hundreds of hours learning about exercise technique, workout programming, nutrition, muscle building, fat loss, and overall health.</p>
+
+        <p>There were days when I felt unmotivated, exhausted, or frustrated because results didn't come as quickly as I expected. But I kept showing up, pushing myself through every workout, improving my diet, and trusting the process. I learned that real transformation is built through patience, discipline, and consistency — not shortcuts.</p>
+
+        <p>I created this website to help beginners avoid the same mistakes I made. My goal is to provide simple, practical, and easy-to-follow guidance so that anyone can start their fitness journey with confidence — whether your goal is to lose fat, build muscle, gain strength, or simply become healthier.</p>
+
+        <div class="about-signature">
+          <div>
+            <div class="sig-line">Abdullah Sheikh</div>
+            <div class="sig-role">Founder, FitWithAbdullah</div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/abdullah-sheikh-4aa305394" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
+          <a href="https://github.com/" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ TRANSFORMATION ============ -->
+<section id="transformation" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Proof It Works</div>
+      <h2 class="section-title">My <span>Transformation</span></h2>
+      <p class="section-sub">Real progress, built one disciplined day at a time.</p>
+    </div>
+
+    <div class="transform-stats reveal">
+      <div class="tstat card"><div class="val">87kg</div><div class="lbl">Weight Before</div></div>
+      <div class="tstat card"><div class="val">78kg</div><div class="lbl">Weight After</div></div>
+      <div class="tstat card"><div class="val">-9%</div><div class="lbl">Body Fat</div></div>
+      <div class="tstat card"><div class="val">+5kg</div><div class="lbl">Muscle Gain</div></div>
+      <div class="tstat card"><div class="val">30 Mo</div><div class="lbl">Training Duration</div></div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="t-date">MONTH 1–3</div>
+        <h4>Learning The Basics</h4>
+        <p>Focused on form, consistency, and building the habit of showing up — even without visible results yet.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="t-date">MONTH 4–10</div>
+        <h4>Structured Training Begins</h4>
+        <p>Introduced progressive overload, tracked macros for the first time, and started seeing real strength gains.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="t-date">MONTH 11–20</div>
+        <h4>Body Recomposition</h4>
+        <p>Simultaneously lost fat and built visible muscle through disciplined nutrition and consistent training splits.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="t-date">MONTH 21–PRESENT</div>
+        <h4>Helping Others</h4>
+        <p>Now sharing everything learned to help beginners skip the confusion and start their journey with confidence.</p>
+      </div>
+    </div>
+
+    <div class="gallery-strip reveal">
+      <div class="g-item"><img src="images/journey-photo.jpg" alt="Progress photo — training session" loading="lazy"></div>
+      <div class="g-item"><img src="images/transform-3.jpg" alt="Progress photo 3" loading="lazy"></div>
+      <div class="g-item"><img src="images/journey-photo-2.jpg" alt="Progress photo — gym session" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="logo-mark-img">Fit<span class="accent">With</span>Abdullah</a>
+        <p>Personalized Pakistani diet plans and workout programs to help beginners build muscle, lose fat, and live healthier — one disciplined day at a time.</p>
+        <div class="footer-social">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+          <a href="https://www.linkedin.com/in/abdullah-sheikh-4aa305394" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="my-journey.html">My Journey</a>
+        <a href="diet-planner.html">Diet Planner</a>
+        <a href="workout-planner.html">Workout Planner</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="diet-planner.html">Diet Planning</a>
+        <a href="workout-planner.html">Workout Planning</a>
+        <a href="#calculators">Fitness Calculators</a>
+        <a href="progress.html">Progress Tracking</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:abdullah.sheikh6471468@gmail.com">abdullah.sheikh6471468@gmail.com</a>
+        <a href="tel:03330480775">0333-0480775</a>
+        <a href="https://wa.me/923330480775" target="_blank" rel="noopener">WhatsApp Me</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="footerYear"></span> FitWithAbdullah. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="js/storage.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/diet.js"></script>
+<script src="js/workout.js"></script>
+<script src="js/email.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress & Calculators — FitWithAbdullah</title>
+<meta name="description" content="Track your fitness progress and use BMI, water, protein and calorie calculators.">
+
+<link rel="icon" type="image/png" href="images/logo-icon.png">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- jsPDF for diet/workout plan download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div style="text-align:center;">
+    <img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="loader-logo">
+    <div class="loader-mark">FIT<span>WITH</span>ABDULLAH</div>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+
+<!-- ============ HEADER ============ -->
+<header id="site-header">
+  <div class="container nav-wrap">
+    <a href="index.html" class="logo logo-icon-only"><img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="logo-mark-img"></a>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="my-journey.html" class="nav-link">My Journey</a>
+      <a href="diet-planner.html" class="nav-link">Diet Planner</a>
+      <a href="workout-planner.html" class="nav-link">Workout Planner</a>
+      <a href="progress.html" class="nav-link active">Progress</a>
+      <a href="contact.html" class="nav-link">Talk With Me</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="diet-planner.html" class="btn btn-primary btn-sm" data-ripple>Start Your Journey</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="my-journey.html" class="mobile-link">My Journey</a>
+  <a href="diet-planner.html" class="mobile-link">Diet Planner</a>
+  <a href="workout-planner.html" class="mobile-link">Workout Planner</a>
+  <a href="progress.html" class="mobile-link active">Progress</a>
+  <a href="contact.html" class="mobile-link">Talk With Me</a>
+  <a href="faq.html" class="mobile-link">FAQ</a>
+  <a href="diet-planner.html" class="btn btn-primary" style="margin-top:10px;">Start Your Journey</a>
+</div>
+
+
+<!-- ============ CALCULATORS ============ -->
+<section id="calculators" class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Know Your Numbers</div>
+      <h2 class="section-title">Fitness <span>Calculators</span></h2>
+      <p class="section-sub">Instant, accurate calculations to guide your nutrition and training decisions.</p>
+    </div>
+
+    <div class="calc-tabs reveal">
+      <button class="calc-tab active" data-calc="bmi">BMI Calculator</button>
+      <button class="calc-tab" data-calc="water">Water Intake</button>
+      <button class="calc-tab" data-calc="protein">Protein Needs</button>
+      <button class="calc-tab" data-calc="calories">Maintenance Calories</button>
+    </div>
+
+    <!-- BMI -->
+    <div class="calc-panel active" id="calc-bmi">
+      <div class="calc-card glass">
+        <div class="field-row">
+          <div class="field-group">
+            <label for="bmiHeight">Height (cm)</label>
+            <input type="number" id="bmiHeight" class="input" placeholder="e.g. 175">
+          </div>
+          <div class="field-group">
+            <label for="bmiWeight">Weight (kg)</label>
+            <input type="number" id="bmiWeight" class="input" placeholder="e.g. 70">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="bmiCalcBtn" data-ripple>Calculate BMI</button>
+        <div class="calc-result" id="bmiResult">
+          <div class="cr-val" id="bmiValue">--</div>
+          <div class="cr-unit">Body Mass Index</div>
+          <span class="cr-cat" id="bmiCategory">—</span>
+          <div class="bmi-scale"><div class="under"></div><div class="normal"></div><div class="over"></div><div class="obese"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Water -->
+    <div class="calc-panel" id="calc-water">
+      <div class="calc-card glass">
+        <div class="field-row">
+          <div class="field-group">
+            <label for="waterWeight">Weight (kg)</label>
+            <input type="number" id="waterWeight" class="input" placeholder="e.g. 70">
+          </div>
+          <div class="field-group">
+            <label for="waterActivity">Activity Level</label>
+            <select id="waterActivity" class="input">
+              <option value="0.03">Sedentary</option>
+              <option value="0.035" selected>Moderately Active</option>
+              <option value="0.045">Very Active</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="waterCalcBtn" data-ripple>Calculate Water Intake</button>
+        <div class="calc-result" id="waterResult">
+          <div class="cr-val" id="waterValue">--</div>
+          <div class="cr-unit">Litres Per Day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Protein -->
+    <div class="calc-panel" id="calc-protein">
+      <div class="calc-card glass">
+        <div class="field-row">
+          <div class="field-group">
+            <label for="proteinWeight">Weight (kg)</label>
+            <input type="number" id="proteinWeight" class="input" placeholder="e.g. 70">
+          </div>
+          <div class="field-group">
+            <label for="proteinGoal">Goal</label>
+            <select id="proteinGoal" class="input">
+              <option value="1.6">Maintain</option>
+              <option value="2.0" selected>Build Muscle</option>
+              <option value="2.2">Aggressive Cut / Strength</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="proteinCalcBtn" data-ripple>Calculate Protein Needs</button>
+        <div class="calc-result" id="proteinResult">
+          <div class="cr-val" id="proteinValue">--</div>
+          <div class="cr-unit">Grams Per Day</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calories -->
+    <div class="calc-panel" id="calc-calories">
+      <div class="calc-card glass">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Gender</label>
+            <select id="calGender" class="input">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="calAge">Age</label>
+            <input type="number" id="calAge" class="input" placeholder="e.g. 22">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label for="calHeight">Height (cm)</label>
+            <input type="number" id="calHeight" class="input" placeholder="e.g. 175">
+          </div>
+          <div class="field-group">
+            <label for="calWeight">Weight (kg)</label>
+            <input type="number" id="calWeight" class="input" placeholder="e.g. 70">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="calActivity">Activity Level</label>
+          <select id="calActivity" class="input">
+            <option value="1.2">Sedentary (little/no exercise)</option>
+            <option value="1.375">Light Exercise (1-3 days/week)</option>
+            <option value="1.55" selected>Moderate Exercise (3-5 days/week)</option>
+            <option value="1.725">Heavy Exercise (6-7 days/week)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" id="calCalcBtn" data-ripple>Calculate Maintenance Calories</button>
+        <div class="calc-result" id="calResult">
+          <div class="cr-val" id="calValue">--</div>
+          <div class="cr-unit">Calories Per Day (Maintenance)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PROGRESS TRACKER ============ -->
+<section id="progress" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow" style="justify-content:center;">Track Your Growth</div>
+      <h2 class="section-title">Progress <span>Tracker</span></h2>
+      <p class="section-sub">Log your stats regularly to see real, measurable proof of your transformation. Saved locally in your browser.</p>
+    </div>
+
+    <div class="progress-grid reveal">
+      <form class="progress-form glass" id="progressForm">
+        <h3>Log Today's Stats</h3>
+        <div class="field-group">
+          <label for="pWeight">Weight (kg)</label>
+          <input type="number" step="0.1" id="pWeight" class="input" placeholder="e.g. 72.5">
+        </div>
+        <div class="mini-grid">
+          <div class="field-group">
+            <label for="pBodyFat">Body Fat (%)</label>
+            <input type="number" step="0.1" id="pBodyFat" class="input" placeholder="e.g. 18">
+          </div>
+          <div class="field-group">
+            <label for="pWaist">Waist (in)</label>
+            <input type="number" step="0.1" id="pWaist" class="input" placeholder="e.g. 32">
+          </div>
+          <div class="field-group">
+            <label for="pChest">Chest (in)</label>
+            <input type="number" step="0.1" id="pChest" class="input" placeholder="e.g. 40">
+          </div>
+          <div class="field-group">
+            <label for="pArms">Arms (in)</label>
+            <input type="number" step="0.1" id="pArms" class="input" placeholder="e.g. 14">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="pLegs">Legs (in)</label>
+          <input type="number" step="0.1" id="pLegs" class="input" placeholder="e.g. 22">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-ripple>+ Save Entry</button>
+      </form>
+
+      <div class="chart-panel glass">
+        <h3>Your Trend</h3>
+        <div class="chart-sub">Visualize how your stats have changed over time.</div>
+        <div class="chart-select" id="chartMetricSelect">
+          <button class="active" data-metric="weight">Weight</button>
+          <button data-metric="bodyFat">Body Fat</button>
+          <button data-metric="waist">Waist</button>
+          <button data-metric="chest">Chest</button>
+          <button data-metric="arms">Arms</button>
+          <button data-metric="legs">Legs</button>
+        </div>
+        <svg id="progressChart" viewBox="0 0 600 260" preserveAspectRatio="none"></svg>
+        <div class="progress-log" id="progressLog"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="images/logo-icon.png" alt="FitWithAbdullah logo" class="logo-mark-img">Fit<span class="accent">With</span>Abdullah</a>
+        <p>Personalized Pakistani diet plans and workout programs to help beginners build muscle, lose fat, and live healthier — one disciplined day at a time.</p>
+        <div class="footer-social">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
+          <a href="https://www.linkedin.com/in/abdullah-sheikh-4aa305394" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="index.html">Home</a>
+        <a href="my-journey.html">My Journey</a>
+        <a href="diet-planner.html">Diet Planner</a>
+        <a href="workout-planner.html">Workout Planner</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="diet-planner.html">Diet Planning</a>
+        <a href="workout-planner.html">Workout Planning</a>
+        <a href="#calculators">Fitness Calculators</a>
+        <a href="progress.html">Progress Tracking</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="mailto:abdullah.sheikh6471468@gmail.com">abdullah.sheikh6471468@gmail.com</a>
+        <a href="tel:03330480775">0333-0480775</a>
+        <a href="https://wa.me/923330480775" target="_blank" rel="noopener">WhatsApp Me</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="footerYear"></span> FitWithAbdullah. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923330480775" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.47 3.47 1.29 4.93L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.52 3.68-8.2 8.23-8.2 4.55 0 8.23 3.68 8.23 8.2 0 4.53-3.68 8.21-8.23 8.21zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.8.97-.15.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.24-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="js/storage.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/diet.js"></script>
+<script src="js/workout.js"></script>
+<script src="js/email.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
