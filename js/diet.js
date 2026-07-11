@@ -25,10 +25,10 @@ const FOOD_DB = {
       { name: 'Chicken sausage & 2 eggs with toast', cal: 480, protein: 28 },
     ],
     pakistani_traditional: [
-      { name: 'Anda paratha with doodh patti chai', cal: 460, protein: 18 },
-      { name: 'Halwa puri (small) with chana', cal: 520, protein: 12 },
+      { name: 'Boiled eggs (3) with roti & chana', cal: 420, protein: 24 },
+      { name: 'Oats (250g) with milk, dates & almonds', cal: 400, protein: 15 },
+      { name: 'Omelette (3 eggs) with roti & sautéed vegetables', cal: 430, protein: 24 },
       { name: 'Daliya with milk & dates', cal: 360, protein: 10 },
-      { name: 'Sheermal with omelette', cal: 440, protein: 16 },
     ]
   },
   lunch: {
@@ -269,7 +269,13 @@ function collectDietStepData(step){
   if(step === 1){
     d.gender = document.querySelector('#dietForm .option-grid[data-name="gender"] .selected')?.dataset.value;
     d.age = +document.getElementById('dietAge').value;
-    d.height = +document.getElementById('dietHeight').value;
+    // Height entered as feet.inches (e.g. "5.8" = 5 ft 8 in). Parse and convert to cm.
+    const heightRaw = document.getElementById('dietHeight').value.trim();
+    const [ftPart, inPart] = heightRaw.split('.');
+    const feet = parseInt(ftPart, 10) || 0;
+    const inches = inPart ? parseInt(inPart, 10) : 0;
+    const totalInches = (feet * 12) + inches;
+    d.height = totalInches * 2.54; // stored internally in cm
     d.weight = +document.getElementById('dietWeight').value;
   }
   if(step === 2){
