@@ -7,6 +7,14 @@ function calcBMI(heightCm, weightKg){
   return weightKg / (heightM * heightM);
 }
 
+/** Converts a "feet.inches" string (e.g. "5.8" = 5 ft 8 in) to centimeters */
+function feetInchesToCm(raw){
+  const [ftPart, inPart] = String(raw).trim().split('.');
+  const feet = parseInt(ftPart, 10) || 0;
+  const inches = inPart ? parseInt(inPart, 10) : 0;
+  return ((feet * 12) + inches) * 2.54;
+}
+
 function bmiCategory(bmi){
   if(bmi < 18.5) return { label: 'Underweight', className: 'under', color: '#5AC8FA' };
   if(bmi < 25)   return { label: 'Normal', className: 'normal', color: '#4ADE80' };
@@ -48,7 +56,7 @@ function initCalculators(){
   const bmiBtn = document.getElementById('bmiCalcBtn');
   if(bmiBtn){
     bmiBtn.addEventListener('click', function(){
-      const h = parseFloat(document.getElementById('bmiHeight').value);
+      const h = feetInchesToCm(document.getElementById('bmiHeight').value);
       const w = parseFloat(document.getElementById('bmiWeight').value);
       if(!h || !w){ showToast('Please enter both height and weight.'); return; }
       const bmi = calcBMI(h, w);
@@ -94,7 +102,7 @@ function initCalculators(){
     calBtn.addEventListener('click', function(){
       const gender = document.getElementById('calGender').value;
       const age = parseFloat(document.getElementById('calAge').value);
-      const h = parseFloat(document.getElementById('calHeight').value);
+      const h = feetInchesToCm(document.getElementById('calHeight').value);
       const w = parseFloat(document.getElementById('calWeight').value);
       const activity = parseFloat(document.getElementById('calActivity').value);
       if(!age || !h || !w){ showToast('Please fill in all fields.'); return; }
