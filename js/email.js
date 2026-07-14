@@ -60,10 +60,18 @@ function sendPlanEmail(type) {
         ? lastDietPlan
         : lastWorkoutPlan;
 
+    // A short, generic message with no real content is what usually gets an
+    // automated sender flagged as spam. Send the full plan instead.
     const planSummary = type === "diet"
-        ? `Calories: ${plan.targetCalories}
-Protein: ${plan.targetProtein}
-Water: ${plan.waterLitres}L`
+        ? `Daily Target — Calories: ${plan.targetCalories} kcal | Protein: ${plan.targetProtein}g | Water: ${plan.waterLitres}L\n\n` +
+          plan.days.map(d =>
+            `${d.day}\n` +
+            `Breakfast: ${d.meals.breakfast.name} (${d.meals.breakfast.cal} kcal)\n` +
+            `Lunch: ${d.meals.lunch.name} (${d.meals.lunch.cal} kcal)\n` +
+            `Dinner: ${d.meals.dinner.name} (${d.meals.dinner.cal} kcal)\n` +
+            `Snacks: ${d.meals.snacks.name} (${d.meals.snacks.cal} kcal)\n` +
+            `Day Total: ${d.totalCal} kcal, ${d.totalProtein}g protein`
+          ).join('\n\n')
         : `Workout Days: ${plan.days.filter(d => !d.isRest).length}`;
 
     const templateParams = {
@@ -77,7 +85,9 @@ Water: ${plan.waterLitres}L`
 
         plan_summary: planSummary,
 
-        from_name: "FitWithAbdullah"
+        from_name: "FitWithAbdullah",
+
+        reply_to: "abdullah.sheikh6471468@gmail.com"
 
     };
 

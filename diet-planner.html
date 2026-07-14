@@ -122,6 +122,7 @@
           <p class="step-hint">This determines your calorie target and macro split.</p>
           <div class="option-grid" data-name="goal">
             <div class="option-card" data-value="lose_fat"><span class="oc-icon">🔥</span>Lose Fat</div>
+            <div class="option-card" data-value="weight_gain"><span class="oc-icon">📈</span>Gain Weight</div>
             <div class="option-card" data-value="build_muscle"><span class="oc-icon">💪</span>Build Muscle</div>
             <div class="option-card" data-value="gain_strength"><span class="oc-icon">🏋️</span>Gain Strength</div>
             <div class="option-card" data-value="maintain"><span class="oc-icon">⚖️</span>Maintain Weight</div>
@@ -133,19 +134,22 @@
         <!-- Step 3: Activity -->
         <div class="form-step" data-step="3">
           <h3>Activity &amp; Training</h3>
-          <p class="step-hint">Helps us fine-tune your daily calorie needs.</p>
+          <p class="step-hint">This is what actually decides your daily calorie needs — be honest about your routine, not your goal.</p>
           <div class="field-group">
-            <label>Activity Level</label>
+            <label>Daily Routine (outside the gym)</label>
             <div class="option-grid" data-name="activity">
-              <div class="option-card" data-value="beginner">Beginner</div>
-              <div class="option-card" data-value="intermediate">Intermediate</div>
-              <div class="option-card" data-value="advanced">Advanced</div>
+              <div class="option-card" data-value="sedentary">Sedentary — desk job, little walking, no exercise</div>
+              <div class="option-card" data-value="light">Lightly Active — on your feet sometimes, light daily walking</div>
+              <div class="option-card" data-value="moderate">Moderately Active — on your feet most of the day</div>
+              <div class="option-card" data-value="active">Very Active — physical/labor job, constant movement</div>
             </div>
-            <div class="error-msg">Please select your activity level.</div>
+            <div class="error-msg">Please select your daily routine.</div>
           </div>
           <div class="field-group">
-            <label for="gymDays">Gym Days Per Week</label>
+            <label for="gymDays">Gym / Training Days Per Week</label>
             <select id="gymDays" class="input">
+              <option value="0">I Don't Go to the Gym</option>
+              <option value="1">1 Day</option>
               <option value="2">2 Days</option>
               <option value="3" selected>3 Days</option>
               <option value="4">4 Days</option>

@@ -125,6 +125,7 @@ const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sun
 function goalCalorieAdjustment(goal){
   switch(goal){
     case 'lose_fat': return -500;
+    case 'weight_gain': return 500;
     case 'build_muscle': return 300;
     case 'gain_strength': return 250;
     case 'improve_fitness': return -150;
@@ -136,19 +137,41 @@ function goalProteinPerKg(goal){
     case 'lose_fat': return 2.2;
     case 'build_muscle': return 2.0;
     case 'gain_strength': return 2.0;
+    case 'weight_gain': return 1.8;
     default: return 1.7;
   }
 }
-function activityFactorFromLevel(level){
-  return level === 'beginner' ? 1.375 : level === 'intermediate' ? 1.55 : 1.725;
+
+/** Base TDEE multiplier from daily routine (job/lifestyle), same scale as the site's standalone calorie calculator */
+function routineActivityFactor(routine){
+  switch(routine){
+    case 'sedentary': return 1.2;
+    case 'light': return 1.375;
+    case 'moderate': return 1.55;
+    case 'active': return 1.725;
+    default: return 1.375;
+  }
+}
+
+/** Extra calories burned from structured gym/training days, added on top of the daily routine — 0 for people who don't train */
+function gymDaysBonus(gymDays){
+  if(!gymDays || gymDays <= 0) return 0;
+  if(gymDays <= 2) return 0.05;
+  if(gymDays <= 4) return 0.10;
+  return 0.15;
 }
 
 function generateDietPlan(data){
-  const activityFactor = activityFactorFromLevel(data.activity);
+  const activityFactor = Math.min(1.9, routineActivityFactor(data.activity) + gymDaysBonus(data.gymDays));
   const maintenance = calcMaintenanceCalories(data.gender, data.age, data.height, data.weight, activityFactor);
   const targetCalories = Math.max(1200, maintenance + goalCalorieAdjustment(data.goal));
   const targetProtein = calcProteinNeeds(data.weight, goalProteinPerKg(data.goal));
   const waterLitres = calcWaterIntake(data.weight, 0.035);
+
+  const notes = [];
+  if((data.goal === 'build_muscle' || data.goal === 'gain_strength') && (!data.gymDays || data.gymDays === 0)){
+    notes.push("You picked Build Muscle / Gain Strength but selected no gym days. Diet alone won't build muscle or strength — you'll need resistance training too. Check out the Workout Planner, even a home bodyweight routine will help.");
+  }
 
   const pref = data.foodPref || 'pakistani_traditional';
 
@@ -176,7 +199,7 @@ function generateDietPlan(data){
   });
 
   return {
-    targetCalories, targetProtein, waterLitres, maintenance,
+    targetCalories, targetProtein, waterLitres, maintenance, notes,
     days
   };
 }
@@ -321,6 +344,7 @@ function renderDietPlan(plan){
     <div class="summary-pill glass"><div class="sv">${plan.targetProtein}g</div><div class="sl">Daily Protein</div></div>
     <div class="summary-pill glass"><div class="sv">${plan.waterLitres}L</div><div class="sl">Water Intake</div></div>
     <div class="summary-pill glass"><div class="sv">${plan.maintenance}</div><div class="sl">Maintenance Cals</div></div>
+    ${(plan.notes && plan.notes.length) ? `<div class="plan-note" style="grid-column:1/-1;background:rgba(255,201,77,0.12);border:1px solid rgba(255,201,77,0.4);border-radius:10px;padding:12px 16px;margin-top:8px;font-size:0.9rem;">${plan.notes.map(n => `⚠ ${n}`).join('<br>')}</div>` : ''}
   `;
 
   const tabsEl = document.getElementById('dietDayTabs');
